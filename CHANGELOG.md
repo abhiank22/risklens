@@ -1,5 +1,11 @@
 # Changelog
 
+## v14.0.0 · December 28, 2026
+
+Updated Duke key handling for pasted bearer values, quotes and token punctuation. The app rejects masked values and dashboard records before contacting Duke. The billing confirmation remains mandatory.
+
+53 automated tests passed with synthetic credentials. These tests do not establish live Duke access. Private deployment 14 at `9703071d32b549b9fa593b151a3c01676b09734d`.
+
 ## v13.0.0 · December 28, 2026
 
 Improved how internal audit questions are routed. Local passage selection now focuses on the first ranked note and preserves short notes in full. Added a single-request Duke test, exportable drafts with supporting excerpts and checks for amounts, qualifiers and private identifiers.

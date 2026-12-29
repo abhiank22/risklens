@@ -1,0 +1,244 @@
+[
+  {
+    "q": "Who is accountable for executive AI risk decisions?",
+    "target": "R7",
+    "criterion": "executive leaders",
+    "ids": [
+      "R7"
+    ],
+    "ms": 2672,
+    "raw": {
+      "key": "R7-1"
+    },
+    "output": "Executive leaders take responsibility for AI risk decisions. Staff and partners need training on their responsibilities. [R7]\n\nReview question — Which executive owns the decision?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "What is the reason to recalibrate a forecast after comparing predictions and actual outcomes?",
+    "target": "F12",
+    "criterion": "deviations",
+    "ids": [
+      "F12"
+    ],
+    "ms": 2640,
+    "raw": {
+      "key": "F12-1"
+    },
+    "output": "Compare predictions to actual outcomes. Persistent deviations can justify recalibration or redevelopment. [F12]\n\nReview question — How persistently do observed outcomes diverge from forecasts?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "How do we handle retirement of the AI system?",
+    "target": "R6",
+    "criterion": "decommission",
+    "ids": [
+      "R6"
+    ],
+    "ms": 2530,
+    "raw": {
+      "key": "R6-1"
+    },
+    "output": "Plan how to decommission AI safely while preserving safeguards and avoiding new risks. [R6]\n\nReview question — What protections must remain when the service is retired?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "What can go wrong when models rely on a common source of data?",
+    "target": "F9",
+    "criterion": "fail together",
+    "ids": [
+      "F9"
+    ],
+    "ms": 2311,
+    "raw": {
+      "key": "F9-1"
+    },
+    "output": "Shared assumptions, methods and data can cause several models to fail together. Review dependencies across the portfolio. [F9]\n\nReview question — Which other models would be affected if this data feed failed?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "What should internal audit avoid duplicating?",
+    "target": "F5",
+    "criterion": "duplicating",
+    "ids": [
+      "F5"
+    ],
+    "ms": 3409,
+    "raw": {
+      "key": "F5-3"
+    },
+    "output": "Audit typically avoids duplicating development or validation work. [F5]\n\nReview question — Can audit examine policy implementation without repeating validation?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "What does the model inventory cover?",
+    "target": "F2",
+    "criterion": "development and use",
+    "ids": [
+      "F2"
+    ],
+    "ms": 2793,
+    "raw": {
+      "key": "F2-1"
+    },
+    "output": "A model inventory covers models in development and use. [F2]\n\nReview question — Can we see both models in development and those already in use?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "What do we need to document about the tests we run?",
+    "target": "R10",
+    "criterion": "evaluation tools",
+    "ids": [
+      "R10",
+      "G6",
+      "F11"
+    ],
+    "ms": 3053,
+    "raw": {
+      "key": "R10-1"
+    },
+    "output": "Record evaluation tools, test datasets and metrics. Human studies should represent the relevant population. [R10]\n\nReview question — Could a reviewer identify the dataset, tools and metrics used?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "Does generative AI fall within the scope of SR 26-2?",
+    "target": "F1",
+    "criterion": "excludes generative",
+    "ids": [
+      "F1"
+    ],
+    "ms": 2855,
+    "raw": {
+      "key": "F1-1"
+    },
+    "output": "The banking guidance excludes generative and agentic AI models from its scope. Banks should use their own risk management and governance practices to determine appropriate controls for tools outside its scope. [F1]\n\nReview question — Which tools fall outside this guidance, and who owns their controls?",
+    "error": null,
+    "pass": true,
+    "stage": "replay",
+    "focusOptions": null
+  },
+  {
+    "q": "How do I document model materiality?",
+    "target": "F8",
+    "criterion": "exposure",
+    "ids": [
+      "F8"
+    ],
+    "ms": 2401,
+    "raw": {
+      "key": "F8-1"
+    },
+    "output": "Purpose and exposure determine materiality. Models with greater impact warrant closer oversight. [F8]\n\nReview question — How much exposure depends on the model?",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": null
+  },
+  {
+    "q": "Who is responsible for AI risks at the executive level?",
+    "target": "R7",
+    "criterion": "executive",
+    "ids": [
+      "R7"
+    ],
+    "ms": 2338,
+    "raw": {
+      "key": "R7-1"
+    },
+    "output": "Executive leaders take responsibility for AI risk decisions. Staff and partners need training on their responsibilities. [R7]\n\nReview question — Which executive owns the decision?",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": null
+  },
+  {
+    "q": "What should happen when providers have an outage?",
+    "target": "R8",
+    "criterion": "contingency",
+    "ids": [
+      "R8"
+    ],
+    "ms": 2206,
+    "raw": {
+      "key": "R8-1"
+    },
+    "output": "Prepare contingency plans for critical failures involving third-party AI systems or data. [R8]\n\nReview question — What happens if a critical third-party service goes offline?",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": null
+  },
+  {
+    "q": "What is the danger of training on personal data?",
+    "target": "G8",
+    "criterion": "consent",
+    "ids": [
+      "G8"
+    ],
+    "ms": 3748,
+    "raw": {
+      "key": "G8-1"
+    },
+    "output": "Training on personal information raises transparency and consent concerns. People may be unsure whether their information was included. [G8]\n\nReview question — Would someone know if their information was included in training?",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": null
+  },
+  {
+    "q": "How should we tell people affected by an AI incident?",
+    "target": "R12",
+    "criterion": "communicate",
+    "ids": [
+      "R12"
+    ],
+    "ms": 4796,
+    "raw": {
+      "key": "R12-1"
+    },
+    "output": "Communicate errors to affected communities and other relevant parties. Track the response and recovery. [R12]\n\nReview question — How will affected people learn what happened?",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": null
+  },
+  {
+    "q": "What warning signs matter for ongoing model monitoring?",
+    "target": "F13",
+    "criterion": "performance",
+    "ids": [
+      "F13",
+      "R3",
+      "G4"
+    ],
+    "ms": 3303,
+    "raw": {
+      "key": "F13-1"
+    },
+    "output": "Changes in clients, products, markets or input data can undermine performance. Monitor limitations and plan a response. [F13]\n\nReview question — Has the customer mix changed since testing?",
+    "error": null,
+    "pass": true,
+    "stage": "new",
+    "focusOptions": null
+  }
+]

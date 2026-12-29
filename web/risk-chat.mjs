@@ -20,7 +20,8 @@ const get=id=>documents.find(d=>d.id===id);
 export const init=(scope='all')=>({scope,ids:[]});
 // Compact models may select a cited passage. They cannot author policy or a new source.
 async function selectPoint(model,signal,progress,hits,prompt){
- const parts=hits.flatMap(d=>(d.id==='F1'?[d.text]:d.text.split(/(?<=[.!?]) (?=[A-Z])/)).map((sentence,i)=>({key:d.id+'-'+(i+1),id:d.id,sentence})));
+ // Preserve context for short notes and keep a small model on the highest-ranked topic.
+ const parts=hits.slice(0,1).flatMap(d=>(d.id==='F1'||d.text.length<=150?[d.text]:d.text.split(/(?<=[.!?]) (?=[A-Z])/)).map((sentence,i)=>({key:d.id+'-'+(i+1),id:d.id,title:d.title,sentence})));
  const responseConstraint={type:'object',properties:{key:{type:'string',enum:parts.map(x=>x.key)}},required:['key'],additionalProperties:false};
  let session;
  try{

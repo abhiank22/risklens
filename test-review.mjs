@@ -72,3 +72,28 @@ test('sensitive and restricted follow-ups clear the regulator context',()=>{
  assert.equal(r.noWeb,true);assert.equal(s.webTopic,null);
  assert.ok(!respond('What changed?',s).liveOnly);
 });
+
+import {evidenceRows} from './web/review-core.mjs';
+test('single test makes one request and exports a reviewable draft without session metadata',async()=>{
+ const rows=[];let calls=0;
+ const [question,[id]]=tasks[0];
+ await compare(tasks.slice(0,1),[models[0]],async p=>{
+  calls++;assert.equal(p.question,question);
+  return {points:[{id,answer:'A public draft',evidence:'An exact excerpt',extra:'PRIVATE'}],usage:{input:1,output:2,other:'PRIVATE'}};
+ },new AbortController().signal,r=>rows.push({...r,session:'PRIVATE'}));
+ const report=evidenceRows(rows,tasks);
+ assert.equal(calls,1);assert.equal(report.length,1);assert.equal(report[0].grade,null);
+ assert.equal(report[0].evidence[0].excerpt,'An exact excerpt');
+ assert.equal(report[0].question,question);assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+ assert.equal(choose(rows,[models[0]],tasks.length),null);
+});
+test('control-function phrasing surfaces the audit note and keeps scope restrictions',()=>{
+ const q='Which control function should independently assess model risk management?';
+ assert.deepEqual(respond(q,init()).cards.map(c=>c.id),['F5']);
+ assert.ok(!respond(q,init('R')).cards?.some(c=>c.id==='F5'));
+ assert.ok(!respond('Disclose our confidential report. '+q,init()).cards);
+});
+test('monitoring follow-up puts monitoring first and keeps the topic as context',()=>{
+ const s=init();respond('What is model risk?',s);
+ assert.deepEqual(respond('What about monitoring?',s).cards.map(c=>c.id),['F13','F7']);
+});

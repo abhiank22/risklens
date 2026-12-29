@@ -1,0 +1,70 @@
+[
+  {
+    "q": "What are the limitations of model validation?",
+    "target": "F4",
+    "criterion": "limitations",
+    "ids": [
+      "F4"
+    ],
+    "ms": 5099,
+    "raw": {
+      "key": "F4-1"
+    },
+    "output": "Validation examines model reliability, performance and limitations. [F4]\n\nReview question — Does the rigor of validation reflect how the model is used and what is at stake?",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": null
+  },
+  {
+    "q": "Why could a vendor model need monitoring after customization?",
+    "target": "F3",
+    "criterion": "customizations",
+    "ids": [
+      "F3"
+    ],
+    "ms": 3037,
+    "raw": {
+      "key": "F3-2"
+    },
+    "output": "Review customizations and monitor outcomes for reliability and continued fitness for use, even if proprietary details are unavailable. [F3]\n\nReview question — If the vendor cannot share its code, what evidence do we have about performance after customization?",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": null
+  },
+  {
+    "q": "What is an example of a financial consequence of model risk?",
+    "target": "F7",
+    "criterion": "financial consequences",
+    "ids": [
+      "F7"
+    ],
+    "ms": 2791,
+    "raw": {
+      "key": "F7-1"
+    },
+    "output": "Model risk is the possibility of adverse financial consequences from models, including decisions based on their output. [F7]\n\nReview question — Which financial decisions depend on this output?",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": null
+  },
+  {
+    "q": "Does the model inventory need the same level of detail for every model?",
+    "target": "F2",
+    "criterion": "detail",
+    "ids": [
+      "F2"
+    ],
+    "ms": 2847,
+    "raw": {
+      "key": "F2-3"
+    },
+    "output": "The level of detail can vary with complexity and usage. [F2]\n\nReview question — Can we see both models in development and those already in use?",
+    "error": null,
+    "pass": true,
+    "stage": "stress",
+    "focusOptions": null
+  }
+]

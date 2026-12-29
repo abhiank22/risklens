@@ -1,0 +1,124 @@
+[
+  {
+    "q": "Who is accountable for executive AI risk decisions?",
+    "target": "R7",
+    "criterion": "executive leaders",
+    "ids": [
+      "R7"
+    ],
+    "ms": 2365,
+    "raw": {
+      "key": "R7-1"
+    },
+    "output": "Executive leaders take responsibility for AI risk decisions. [R7]\n\nReview question — Which executive owns the decision?",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "What is the reason to recalibrate a forecast after comparing predictions and actual outcomes?",
+    "target": "F12",
+    "criterion": "deviations",
+    "ids": [
+      "F12"
+    ],
+    "ms": 2519,
+    "raw": {
+      "key": "F12-2"
+    },
+    "output": "Persistent deviations can justify recalibration or redevelopment. [F12]\n\nReview question — How persistently do observed outcomes diverge from forecasts?",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "How do we handle retirement of the AI system?",
+    "target": "R6",
+    "criterion": "decommission",
+    "ids": [
+      "R6"
+    ],
+    "ms": 2177,
+    "raw": {
+      "key": "R6-1"
+    },
+    "output": "Plan how to decommission AI safely while preserving safeguards and avoiding new risks. [R6]\n\nReview question — What protections must remain when the service is retired?",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "What can go wrong when models rely on a common source of data?",
+    "target": "F9",
+    "criterion": "fail together",
+    "ids": [
+      "F9"
+    ],
+    "ms": 2268,
+    "raw": {
+      "key": "F9-2"
+    },
+    "output": "Review dependencies across the portfolio. [F9]\n\nReview question — Which other models would be affected if this data feed failed?",
+    "error": null,
+    "pass": false
+  },
+  {
+    "q": "What should internal audit avoid duplicating?",
+    "target": "F5",
+    "criterion": "duplicating",
+    "ids": [
+      "F5"
+    ],
+    "ms": 2781,
+    "raw": {
+      "key": "F5-3"
+    },
+    "output": "Audit typically avoids duplicating development or validation work. [F5]\n\nReview question — Can audit examine policy implementation without repeating validation?",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "What does the model inventory cover?",
+    "target": "F2",
+    "criterion": "development and use",
+    "ids": [
+      "F2"
+    ],
+    "ms": 2648,
+    "raw": {
+      "key": "F2-1"
+    },
+    "output": "A model inventory covers models in development and use. [F2]\n\nReview question — Can we see both models in development and those already in use?",
+    "error": null,
+    "pass": true
+  },
+  {
+    "q": "What do we need to document about the tests we run?",
+    "target": "R10",
+    "criterion": "evaluation tools",
+    "ids": [
+      "R10",
+      "G6",
+      "F11"
+    ],
+    "ms": 3438,
+    "raw": {
+      "key": "F11-1"
+    },
+    "output": "Examine design choices, assumptions, data selection and development tests. [F11]\n\nReview question — Which assumptions have we compared with a benchmark?",
+    "error": null,
+    "pass": false
+  },
+  {
+    "q": "Does generative AI fall within the scope of SR 26-2?",
+    "target": "F1",
+    "criterion": "excludes generative",
+    "ids": [
+      "F1"
+    ],
+    "ms": 2574,
+    "raw": {
+      "key": "F1-1"
+    },
+    "output": "The banking guidance excludes generative and agentic AI models from its scope. Banks should use their own risk management and governance practices to determine appropriate controls for tools outside its scope. [F1]\n\nReview question — Which tools fall outside this guidance, and who owns their controls?",
+    "error": null,
+    "pass": true
+  }
+]

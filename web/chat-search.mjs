@@ -11,6 +11,7 @@ export function blocked(q){
  /\b(exact date|how many|yesterday|last quarter|last week|our bank|internal audit results|our board|proprietary results)\b/.test(t)
 }
 const edits=[
+ [/\b(?:control function|independent(?:ly)? (?:review|assess|evaluate)\w*)\b.{0,65}\b(?:model risk management|risk practices|policy implementation)\b/i,'internal audit responsibilities policy implementation effectiveness assurance auditor'],
  [/\b(?:one|single|isolated|successful) (?:successful )?(?:demo|pilot|trial|example|use case)\b|works? (?:everywhere|in every context)/i,'evaluation generalizability narrow anecdotal assessments limitations'],
  [/\b(?:upstream|outside|external|third[ -]party)\b.{0,48}\b(?:fails?|outage|disruption|unavailable|goes down|breaks?)\b/i,'third party contingencies critical failures contingency plans'],
  [/\b(shared (?:data|input|feed|assumptions?)|same (?:feed|data|inputs?)|common (?:source|inputs?)|fail together|joint failure)\b/i,'aggregate exposure shared assumptions dependencies portfolio'],

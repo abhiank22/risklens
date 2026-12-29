@@ -1,0 +1,17 @@
+
+/dist/
+
+# Private credentials and local build state
+.env*
+.dev.vars*
+*.pem
+*.p12
+*.key
+*.pfx
+*.token
+.wrangler/
+.sites-runtime/
+node_modules/
+coverage/
+__pycache__/
+.DS_Store

@@ -1,5 +1,9 @@
 # Changelog
 
+## v16.0.0 · December 29, 2026
+
+Prioritize verification guidance for fabricated citations. Preserve the vendor privacy boundary and offer a separate public question. The new 20-case review moved from 18 to 19 passes on replay. The original vendor scenario remains a miss. Refreshed the local kit, PRD and evidence page. Private source commit `cc35085d7aad0958415b4b7d6fcf3d7b847fd6bb`.
+
 ## v15.0.0 · December 29, 2026
 
 Added an evidence download that uses only the cited library notes. A monitoring follow-up now offers the previous source separately. Exact-set results improved from 11/12 to 12/12 on the same development challenge. All 56 automated tests passed.

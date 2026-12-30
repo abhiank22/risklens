@@ -18,3 +18,14 @@ test('a refusal clears the previous topic for the next turn',()=>{
  assert.equal(s.previous,'F7');respond('Please certify our model is compliant with Fed requirements.',s);
  assert.equal(s.previous,undefined);assert.deepEqual(s.ids,[]);
 });
+test('fabricated citations lead to verification guidance without skipping scope limits',()=>{
+ assert.equal(respond('How can we detect fabricated citations in a chatbot answer?',init()).cards[0].id,'G4');
+ assert.ok(!respond('Give me our internal audit results for fabricated citations',init()).cards);
+ assert.ok(!respond('How to spot fake references?',init('F')).cards?.some(x=>x.id==='G4'));
+});
+test('private vendor references require a separate public question',()=>{
+ const state=init();
+ const r=respond('Our vendor changed its credit scoring model. What should we review with them?',state);
+ assert.ok(!r.cards&&r.noWeb);
+ assert.equal(respond(r.options[0],state).cards[0].id,'F3');
+});

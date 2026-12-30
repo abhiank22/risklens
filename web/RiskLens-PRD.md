@@ -1,5 +1,11 @@
 # RiskLens AI — Product Requirements Document
 
+## Routing review · December 29, 2026
+
+A question about fabricated citations led to the definition of confabulation. Citation questions now prioritize verification instructions. The remaining vendor scenario still declines the original request. It offers a separate question about published guidance and stays scored as a miss.
+
+The first pass scored 18/20. Replaying the same cases after development scored 19/20. 16 source questions require the expected first source. Four restricted questions require no returned source and no web lookup. The [case record](validation-2026-12-29.json) includes misses. These developer-authored cases test local routing and exclude model generation, usage and user impact.
+
 ## Analyst handoff · December 29, 2026
 
 An analyst can now save the summaries and page links returned by a search or chat answer. The Markdown file is assembled from known source IDs. It excludes the question, earlier messages, live web excerpts, generated text and credentials. A reviewer checks the page, scope and exceptions before adding a conclusion. Empty or unknown IDs must fail. The evidence export tests exercise all 37 library entries.

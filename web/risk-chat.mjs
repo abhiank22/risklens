@@ -65,6 +65,11 @@ export function respond(q,s){
   return {text:/checklist/.test(t)?cards.map(c=>'• '+questions[c.id]+' ['+c.id+']').join('\n'):'Here are the notes from your previous question.',cards,options:['Show the source','Tell me more']};
  }
  const r=retrieve(q,s.scope);
+ // A declined question never gets rewritten or submitted. Offer a public question separately.
+ if(!r.hits.length&&!blocked(q)&&/\bour vendor\b/.test(t)&&['F','all'].includes(s.scope)){
+  s.ids=[];
+  return {text:r.reason+' For general guidance, try the public review question below.',noWeb:true,options:['How should a bank review a vendor model?']};
+ }
  if(blocked(q)||(!r.hits.length&&!r.reason?.startsWith('No summary'))){s.ids=[];return {text:r.reason,noWeb:blocked(q)||!/\b(?:occ|sec)\b|regulatory (?:news|updates)|nist|federal reserve/i.test(q)}}
  let kind=intent(t),hits=r.hits,prior=get(s.ids[0]),prompt=q;
  // Resolve only bounded references. Do not turn unknown topics into prior evidence.

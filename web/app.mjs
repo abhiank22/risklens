@@ -1,3 +1,4 @@
+import {saveEvidence} from './evidence.mjs';
 import {retrieve as chatSearch} from './chat-search.mjs';
 import {documents,retrieve,evaluate} from './hybrid.mjs';
 import {generate} from './draft.mjs';
@@ -39,7 +40,11 @@ function ask(q,s){
  const follow=document.createElement('button');
  follow.textContent='Continue in chat';follow.className='continue';
  follow.onclick=()=>window.dispatchEvent(new Event('start-research-chat'));
- out.querySelector('.reading').append(follow);
+ const download=document.createElement('button');
+ download.className='continue export-evidence';download.textContent='Download evidence ('+r.hits.length+')';
+ download.title='Save the matching library summaries and page links as Markdown';
+ download.onclick=()=>saveEvidence(r.hits.map(h=>h.id));
+ out.querySelector('.reading').append(follow,download);
  follow.hidden=$('#ask-chat').hidden;
  if(follow.hidden)window.addEventListener('research-chat-ready',()=>{follow.hidden=false},{once:true});
  if(r.hits.length>1)out.insertAdjacentHTML('beforeend','<h2>Other matching summaries</h2>'+r.hits.slice(1).map(card).join(''));

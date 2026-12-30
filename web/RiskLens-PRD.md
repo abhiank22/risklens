@@ -1,5 +1,13 @@
 # RiskLens AI — Product Requirements Document
 
+## Analyst handoff · December 29, 2026
+
+An analyst can now save the summaries and page links returned by a search or chat answer. The Markdown file is assembled from known source IDs. It excludes the question, earlier messages, live web excerpts, generated text and credentials. A reviewer checks the page, scope and exceptions before adding a conclusion. Empty or unknown IDs must fail. The evidence export tests exercise all 37 library entries.
+
+A follow-up about monitoring after a definition used to present both notes as supporting evidence. Keep the topic in the explanation, cite the monitoring passage, and expose the earlier note on request. The exact-set challenge went from 11/12 to 12/12 on replay. The original result is preserved in the validation history. This is separate from the 12 original regression cases.
+
+Publisher page check on December 29 covered the [Federal Reserve](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm), [AI RMF](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10) and [GenAI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence). Independent review of individual summaries remains open.
+
 ## Model review and quality checks · December 28, 2026
 
 Regulatory follow-ups retain the selected OCC or SEC sources. A current excerpt cannot establish a historical change on its own. The vendor review checklist expands the existing F3 summary into five suggested questions and links to the source. Other topics may have fewer checks.

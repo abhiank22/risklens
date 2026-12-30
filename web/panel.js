@@ -269,6 +269,14 @@ window.mountChat=cfg=>{
    offerDuke(reply,r,q);
    if(r.generate)draft(reply,r);
    for(const c of r.cards||[])reply.append(card(c));
+   if(cfg.kind==='risk'&&r.cards?.length){
+    const ids=r.cards.map(c=>c.id);
+    const download=btn('Download evidence',async()=>{
+     try{(await import('./evidence.mjs')).saveEvidence(ids)}
+     catch{download.textContent='Download failed · Retry'}
+    },'q-action');
+    reply.append(download);
+   }
    choices(r.options||cfg.prompts);if(log.children.length>16){log.firstElementChild.release?.();log.firstElementChild.remove()}
    input.focus({preventScroll:true});scroll(user)
  }

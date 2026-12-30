@@ -35,6 +35,12 @@ async function selectPoint(model,signal,progress,hits,prompt){
 }
 export function respond(q,s){
  const t=q.toLowerCase().trim().replace(/[?!.,]+$/,'');
+ const previous=get(s.previous);
+ delete s.previous;
+ if(t==='show previous source'&&previous&&(s.scope==='all'||s.scope===previous.id[0])){
+  s.ids=[previous.id];
+  return {text:'Here is the earlier source.',cards:[{id:previous.id,title:previous.title,meta:previous.id+' · '+previous.section,text:previous.text,link:'Open original PDF',url:previous.url}],options:['Show the source','Tell me more']};
+ }
  const webTopic=s.webTopic;
  s.webTopic=null;
  if(webTopic&&s.scope==='all'&&/^(?:what (?:has )?changed|what is new|show (?:me )?(?:the )?(?:original )?(?:source|link|updates?)|tell me more|when was (?:it|this) updated)$/.test(t)){
@@ -73,12 +79,12 @@ export function respond(q,s){
   else {const next=get(related[prior.id]);hits=[next,prior];text='Alongside '+prior.title.toLowerCase()+', consider '+next.title.toLowerCase()+'. Here are both source summaries.';prompt=hits.map(x=>x.title).join(' and ')}
  }else if(/^(?:how (?:do|should|can) (?:i|we) (?:monitor|validate|test) (?:this|that|it)|what about (?:its )?(?:monitoring|validation|testing))$/.test(t)&&prior){
    const topic=prior.id[0]==='F'?(/monitor/.test(t)?'F13':'F4'):prior.id[0]==='G'?'G6':'R10';
-   hits=[get(topic),prior].filter((v,i,a)=>a.indexOf(v)===i);text='For your earlier topic, '+prior.title.toLowerCase()+', review the following guidance.';prompt=q+' Topic: '+prior.title
+   hits=[get(topic)];if(prior.id!==topic)s.previous=prior.id;text='For your earlier topic, '+prior.title.toLowerCase()+', review the following guidance.';prompt=q+' Topic: '+prior.title
  }
  if(!hits.length){s.ids=[];return {text:r.reason||'I don’t have supporting evidence in this collection.'}}
  s.ids=hits.map(x=>x.id);
  const cards=hits.map(h=>({id:h.id,title:h.title,meta:h.id+' · '+h.section,text:h.text,link:'Open original PDF',url:h.url}));
- return {text,cards,options:['Show the source','Give me a review question','Tell me more'],
+ return {text,cards,options:['Show the source','Give me a review question',s.previous?'Show previous source':'Tell me more'],
   generate:async (m,signal,progress)=>{
    if(m.compact)return selectPoint(m,signal,progress,hits,prompt);
    const result=await generate(m,prompt,hits,signal,progress);

@@ -25,9 +25,11 @@ By default, chat uses browser-side retrieval. The server checks approved pages b
 
 ## Evidence
 
+Added an evidence download that uses only the cited library notes. A monitoring follow-up now offers the previous source separately. Exact-set results improved from 11/12 to 12/12 on the same development challenge. All 56 automated tests passed.
+
 [December 28 validation report](docs/validation/README.md) covers new prompts, local Qwen3 trials, errors and limitations.
 
-53 automated tests passed. The current chat implementation passed 12 of 12 targeted regression cases, compared with 8 of 12 in [deployment 11](web/baseline11.json). These are known development cases. They measure which results appeared and how follow-ups were handled. They do not establish live model quality.
+56 automated tests passed. The current chat implementation passed 12 of 12 targeted regression cases, compared with 8 of 12 in [deployment 11](web/baseline11.json). These are known development cases. They measure which results appeared and how follow-ups were handled. They do not establish live model quality.
 
 ## Run locally
 
@@ -44,4 +46,4 @@ The offline checks and build require no packages or credentials. The local previ
 
 ## Release history
 
-This repository tracks the source for private deployment 14. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).
+This repository tracks the source for private deployment 15. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).

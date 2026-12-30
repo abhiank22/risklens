@@ -95,5 +95,9 @@ test('control-function phrasing surfaces the audit note and keeps scope restrict
 });
 test('monitoring follow-up puts monitoring first and keeps the topic as context',()=>{
  const s=init();respond('What is model risk?',s);
- assert.deepEqual(respond('What about monitoring?',s).cards.map(c=>c.id),['F13','F7']);
+ const follow=respond('What about monitoring?',s);
+ assert.deepEqual(follow.cards.map(c=>c.id),['F13']);
+ assert.match(follow.text,/definition of model risk/i);
+ assert.ok(follow.options.includes('Show previous source'));
+ assert.deepEqual(respond('Show previous source',s).cards.map(c=>c.id),['F7']);
 });

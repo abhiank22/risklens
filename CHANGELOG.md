@@ -1,5 +1,11 @@
 # Changelog
 
+## v15.0.0 · December 29, 2026
+
+Added an evidence download that uses only the cited library notes. A monitoring follow-up now offers the previous source separately. Exact-set results improved from 11/12 to 12/12 on the same development challenge. All 56 automated tests passed.
+
+Private deployment 15 at `a5ee9afec233ab0c4790de8d3ea95e3a37591cd5`.
+
 ## v14.0.0 · December 28, 2026
 
 Updated Duke key handling for pasted bearer values, quotes and token punctuation. The app rejects masked values and dashboard records before contacting Duke. The billing confirmation remains mandatory.

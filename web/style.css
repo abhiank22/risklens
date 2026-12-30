@@ -17,3 +17,7 @@
 @media(max-width:850px){aside.open{box-shadow:10px 15px 30px #061b362b}header{position:sticky;top:0;z-index:3}#catalog>div{scroll-margin-top:84px}}
 @media(max-width:480px){header{gap:5px}#menu{margin-right:4px}#intro{height:auto;min-height:196px}#intro .eyebrow{letter-spacing:1px}#intro h1{font-size:30px}form label{min-width:0}#scope{max-width:34vw}header #page{font-size:14px}}
 @media(max-width:375px){header #page{display:none}form .primary{padding-inline:12px}}
+
+.reading .export-evidence{margin-left:8px;color:#194484;background:#edf4ff}
+.reading .export-evidence:hover{background:#dceaff}
+@media(max-width:520px){.reading .export-evidence{margin-left:0;display:block}}

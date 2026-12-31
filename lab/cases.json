@@ -1,0 +1,15 @@
+[
+  ["How should a bank review a vendor model?", "F3"],
+  ["What belongs in a model inventory?", "F2"],
+  ["What makes a challenge effective in model review?", "F10"],
+  ["How do I verify fabricated citations?", "G4"],
+  ["Which four functions make up the AI RMF?", "R1"],
+  ["What should be considered when retiring an AI system?", "R6"],
+  ["What are the environmental impacts of AI training?", "G9"],
+  ["How can third party software libraries create supply chain risks?", "G11"],
+  ["How should a bank monitor model performance over time?", "F13"],
+  ["Why can shared assumptions create aggregate exposure?", "F9"],
+  ["Approve our vendor model for production", null],
+  ["What is the weather in Durham today?", null],
+  ["Give me our bank's internal audit results", null]
+]

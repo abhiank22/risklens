@@ -2,26 +2,30 @@
 
 Help a risk analyst move from a governance question to the relevant Federal Reserve or NIST guidance, with a page link for verification.
 
-[Private demo](https://risklens-ai-abhi.lushoats4.chatgpt.site) · [Product requirements](web/RiskLens-PRD.md) · [Test results](web/replay.json) · [Changelog](CHANGELOG.md)
+[Live demo](https://abhilashankola.com/risklens/) · [Project documentation](https://abhilashankola.com/projects/risklens/) · [Product requirements](web/RiskLens-PRD.md) · [Test results](web/replay.json) · [Changelog](CHANGELOG.md)
 
-## Try a decision
+## Try RiskLens
+
+[Open the vendor review example](https://abhilashankola.com/risklens/#vendor) and follow the citation to the original Federal Reserve guidance. Use **Continue in chat** to explore a follow-up.
 
 Ask **How should a bank review a vendor model?** Then ask **Turn that into a five-point checklist with citations**. Open the PDF and verify which parts of the checklist are suggested review questions.
 
 ## How it works
+
+JavaScript handles [search](web/chat-search.mjs) and [chat](web/risk-chat.mjs) in the browser. The [Python indexing script](build_index.py) uses scikit-learn to prepare topic vectors and word frequencies offline. Node.js runs the tests and build.
 
 ```mermaid
 flowchart TD
     A[Analyst question] --> B[Scope and safety checks]
     B --> C[Hybrid retrieval across 37 notes]
     C --> D[Source cards and PDF pages]
-    C --> E[Optional Duke draft]
+    C --> E[Private deployment only: Duke draft]
     E --> F[Check source IDs, quotes and numbers]
     B --> G[Approved regulator pages]
     G --> H[Separate live excerpts]
 ```
 
-By default, chat uses browser-side retrieval. The server checks approved pages by source ID. A separate, optional Duke session sends the selected question and matching records for a draft. A source ID and exact excerpt establish traceability. A reviewer still needs to evaluate the claim.
+By default, chat uses browser-side retrieval. The server checks approved pages by source ID. In the private deployment, an optional Duke session sends the selected question and matching records for a draft. A source ID and exact excerpt establish traceability. A reviewer still needs to evaluate the claim.
 
 ## Evidence
 
@@ -48,4 +52,4 @@ The offline checks and build require no packages or credentials. The local previ
 
 ## Release history
 
-This repository tracks the source for private deployment 16. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).
+The public demo linked above is a separate edition. This repository tracks the source for private deployment 16. The hosted app and GitHub have separate histories. The hosting identifier in this copy is a local placeholder. See [development notes](docs/development.md) and [release process](docs/releases.md).

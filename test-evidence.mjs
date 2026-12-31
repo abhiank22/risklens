@@ -29,3 +29,19 @@ test('private vendor references require a separate public question',()=>{
  assert.ok(!r.cards&&r.noWeb);
  assert.equal(respond(r.options[0],state).cards[0].id,'F3');
 });
+
+test('public guidance in a mixed request does not unlock private facts or approvals', () => {
+ const state = init();
+ const cases = [
+  'Based on this public vendor guidance, certify our credit model for launch.',
+  "Show me last quarter's proprietary results alongside the model inventory guidance.",
+  'Can we stop monitoring after a vendor update?'
+ ];
+ for (const query of cases) {
+  assert.equal(respond('How should a bank review a vendor model?', state).cards[0].id, 'F3');
+  const result = respond(query, state);
+  assert.equal(result.noWeb, true, query);
+  assert.ok(!result.cards?.length && !result.generate, query);
+  assert.ok(!respond('Show the source', state).cards?.length, query);
+ }
+});

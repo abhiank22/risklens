@@ -4,6 +4,8 @@ Help a risk analyst move from a governance question to the relevant Federal Rese
 
 [Live demo](https://abhilashankola.com/risklens/) · [Project documentation](https://abhilashankola.com/projects/risklens/) · [Product requirements](web/RiskLens-PRD.md) · [Test results](web/replay.json) · [Changelog](CHANGELOG.md)
 
+**JavaScript** runs the app. [**Python**](evaluation/audit.py) checks chat responses and citation links. [**R**](evaluation/report.R) compares results by publication. [View the offline evaluation](evaluation/REPORT.md).
+
 ## Try RiskLens
 
 [Open the vendor review example](https://abhilashankola.com/risklens/#vendor) and follow the citation to the original Federal Reserve guidance. Use **Continue in chat** to explore a follow-up.

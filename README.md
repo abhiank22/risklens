@@ -27,6 +27,12 @@ flowchart TD
 
 By default, chat uses browser-side retrieval. The server checks approved pages by source ID. In the private deployment, an optional Duke session sends the selected question and matching records for a draft. A source ID and exact excerpt establish traceability. A reviewer still needs to evaluate the claim.
 
+## Local search experiment
+
+[Run the Python API and benchmark](lab/README.md) · [Inspect results](lab/results.json) · [Import the n8n workflow](lab/benchmark.n8n.json)
+
+I compared the JavaScript search with two scikit-learn TF-IDF methods using FastAPI and SQLite with sqlite-vec. The existing search and character vectors tied. Word vectors missed citation verification, system retirement and ongoing monitoring. Keep the current search until a broader evaluation shows an improvement. A local Qwen3 trial changed all ten selections when the candidate order was reversed, so the model stays out of the default search path. These results cover a small development set. The experiment runs separately from the live demo.
+
 ## Evidence
 
 Prioritize verification guidance for fabricated citations. Preserve the vendor privacy boundary and offer a separate public question. The new 20-case review moved from 18 to 19 passes on replay. The original vendor scenario remains a miss. See the [routing evaluation](web/validation-2026-12-29.json) for both runs. These are developer examples.

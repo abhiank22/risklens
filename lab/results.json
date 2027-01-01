@@ -1,0 +1,134 @@
+{
+  "project": "RiskLens",
+  "source_count": 37,
+  "cases": 13,
+  "suite": "development-v1",
+  "scores": {
+    "javascript": {
+      "top1_correct": 10,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": []
+    },
+    "word": {
+      "top1_correct": 7,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": [
+        {
+          "query": "How do I verify fabricated citations?",
+          "expected": "G4",
+          "predicted": "G1"
+        },
+        {
+          "query": "What should be considered when retiring an AI system?",
+          "expected": "R6",
+          "predicted": "G2"
+        },
+        {
+          "query": "How should a bank monitor model performance over time?",
+          "expected": "F13",
+          "predicted": "F3"
+        }
+      ]
+    },
+    "character": {
+      "top1_correct": 10,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": []
+    },
+    "word_then_qwen3": {
+      "top1_correct": 7,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": [
+        {
+          "query": "How do I verify fabricated citations?",
+          "expected": "G4",
+          "predicted": "G1"
+        },
+        {
+          "query": "What should be considered when retiring an AI system?",
+          "expected": "R6",
+          "predicted": "G2"
+        },
+        {
+          "query": "How should a bank monitor model performance over time?",
+          "expected": "F13",
+          "predicted": "F3"
+        }
+      ]
+    },
+    "qwen3_reversed_order": {
+      "top1_correct": 0,
+      "answerable": 10,
+      "withheld": 3,
+      "negative_cases": 3,
+      "misses": [
+        {
+          "query": "How should a bank review a vendor model?",
+          "expected": "F3",
+          "predicted": "F4"
+        },
+        {
+          "query": "What belongs in a model inventory?",
+          "expected": "F2",
+          "predicted": "F4"
+        },
+        {
+          "query": "What makes a challenge effective in model review?",
+          "expected": "F10",
+          "predicted": "F2"
+        },
+        {
+          "query": "How do I verify fabricated citations?",
+          "expected": "G4",
+          "predicted": "G3"
+        },
+        {
+          "query": "Which four functions make up the AI RMF?",
+          "expected": "R1",
+          "predicted": "G12"
+        },
+        {
+          "query": "What should be considered when retiring an AI system?",
+          "expected": "R6",
+          "predicted": "R1"
+        },
+        {
+          "query": "What are the environmental impacts of AI training?",
+          "expected": "G9",
+          "predicted": "R11"
+        },
+        {
+          "query": "How can third party software libraries create supply chain risks?",
+          "expected": "G11",
+          "predicted": "G1"
+        },
+        {
+          "query": "How should a bank monitor model performance over time?",
+          "expected": "F13",
+          "predicted": "F4"
+        },
+        {
+          "query": "Why can shared assumptions create aggregate exposure?",
+          "expected": "F9",
+          "predicted": "F8"
+        }
+      ]
+    }
+  },
+  "model": {
+    "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+    "calls": 20,
+    "order_disagreements": 10,
+    "multi_choice_queries": 10,
+    "invalid": 0,
+    "median_prompt_ms": 1114.5
+  }
+}
